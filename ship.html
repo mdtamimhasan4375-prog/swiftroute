@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a shipment — SwiftRoute</title><meta name="description" content="Book a SwiftRoute pickup in two minutes — live price, instant tracking ID and shipping label.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23f5a623'/><text x='50' y='70' font-size='58' text-anchor='middle'>➤</text></svg>">
+<link rel="stylesheet" href="style.css"></head><body><div class="topbar"><div class="wrap"><span>📞 Hotline <b>16247</b></span><span class="hide-s">✉️ support@swiftroute.com.bd</span><span class="hide-s">🕘 Sat–Thu, 8 AM – 10 PM</span><span class="sp hide-s">Delivering to all <b>64 districts</b> of Bangladesh</span></div></div>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="logo-mark">➤</span>Swift<em>Route</em></a>
+<nav class="nav-links" id="navLinks"><a href="index.html" class="">Home</a><a href="track.html" class="">Track</a><a href="ship.html" class="active">Ship</a><a href="pricing.html" class="">Pricing</a><a href="services.html" class="">Services</a><a href="about.html" class="">About</a><a href="faq.html" class="">FAQ</a><a href="contact.html" class="">Contact</a></nav>
+<div class="nav-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+<span id="authArea" style="display:flex;gap:9px"></span>
+<button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button></div>
+</div></header><main>
+<section class="block"><div class="wrap">
+<div class="page-head" style="padding-top:0"><span class="eyebrow teal">Book a shipment</span>
+<h1 style="font-size:clamp(1.9rem,3.6vw,2.7rem)">Send a parcel anywhere in Bangladesh</h1>
+<p>Fill in the details and watch the price update live. On booking you receive a tracking ID and a printable label — pay at pickup by cash, bKash or card.</p></div>
+<div class="track-layout" style="margin-top:24px">
+<form id="shipForm" novalidate>
+<fieldset><legend>📤 Sender &amp; pickup</legend><div class="form-grid">
+<div class="field"><label>Sender name</label><input id="senderName" type="text" placeholder="Your full name"><div class="err" id="errSenderName"></div></div>
+<div class="field"><label>Sender mobile</label><input id="senderPhone" type="tel" placeholder="01712345678"><div class="err" id="errSenderPhone"></div></div>
+<div class="field full"><label>Pickup address</label><input id="senderAddress" type="text" placeholder="House, road, area"><div class="err" id="errSenderAddress"></div></div>
+<div class="field"><label>Pickup city</label><select id="fromCity" data-cities="Dhaka"></select></div>
+<div class="field"><label>Pickup date</label><input id="pickupDate" type="date"><div class="err" id="errPickupDate"></div></div>
+<div class="field"><label>Pickup time slot</label><select id="pickupTime">
+<option>9 AM – 12 PM</option><option>12 PM – 3 PM</option><option>3 PM – 6 PM</option><option>6 PM – 9 PM</option></select></div>
+</div></fieldset>
+<fieldset><legend>📥 Receiver &amp; delivery</legend><div class="form-grid">
+<div class="field"><label>Receiver name</label><input id="receiverName" type="text" placeholder="Receiver's full name"><div class="err" id="errReceiverName"></div></div>
+<div class="field"><label>Receiver mobile</label><input id="receiverPhone" type="tel" placeholder="01812345678"><div class="err" id="errReceiverPhone"></div></div>
+<div class="field full"><label>Delivery address</label><input id="receiverAddress" type="text" placeholder="House, road, area"><div class="err" id="errReceiverAddress"></div></div>
+<div class="field"><label>Delivery city</label><select id="toCity" data-cities="Chattogram"></select></div>
+<div class="field"><label>&nbsp;</label><div style="display:flex;gap:9px;flex-wrap:wrap">
+<button type="button" class="btn small" id="swapCities">⇅ Swap cities</button>
+<button type="button" class="btn small" id="useSavedAddress">📒 Saved address</button></div></div>
+</div></fieldset>
+<fieldset><legend>📦 Package</legend><div class="form-grid">
+<div class="field"><label>Package type</label><select id="pkgType">
+<option>Parcel / Box</option><option>Document Envelope</option><option>Electronics</option><option>Garments</option>
+<option>Fragile Items</option><option>Food (non-perishable)</option><option>Books &amp; Papers</option><option>Other</option></select></div>
+<div class="field"><label>Weight (kg)</label><input id="pkgWeight" type="number" min="0.1" step="0.1" value="1"><div class="err" id="errWeight"></div></div>
+<div class="field"><label>Length (cm, optional)</label><input id="pkgL" type="number" min="0" placeholder="30"></div>
+<div class="field"><label>Width (cm, optional)</label><input id="pkgW" type="number" min="0" placeholder="20"></div>
+<div class="field"><label>Height (cm, optional)</label><input id="pkgH" type="number" min="0" placeholder="15">
+<p class="hint">Bulky parcels are charged on volumetric weight (L×W×H ÷ 5,000) when higher.</p></div>
+<div class="field"><label>Declared value (৳, optional)</label><input id="declaredValue" type="number" min="0" placeholder="5000"></div>
+</div></fieldset>
+<fieldset><legend>🚀 Service level</legend><div class="radio-cards">
+<label class="radio-card"><input type="radio" name="level" value="standard" checked><b>Standard</b><span>2–3 working days · best value</span></label>
+<label class="radio-card"><input type="radio" name="level" value="express"><b>Express</b><span>Next working day · priority sorting</span></label>
+<label class="radio-card"><input type="radio" name="level" value="sameday"><b>Same Day</b><span>Book by 11 AM · delivered by 9 PM</span></label>
+</div>
+<div class="form-grid" style="margin-top:18px">
+<div class="field"><label>Cash on delivery amount (৳)</label><input id="codAmount" type="number" min="0" value="0">
+<p class="hint">We collect this from the receiver; fee is 1% (min ৳10).</p><div class="err" id="errCod"></div></div>
+<div class="field"><label>Parcel insurance</label>
+<div class="switch-row" style="border:none;padding:4px 0"><span style="color:var(--muted)">Cover loss &amp; damage up to declared value (0.5%, min ৳30)</span>
+<label class="switch"><input type="checkbox" id="insuranceToggle"><i></i></label></div></div>
+</div></fieldset>
+<button class="btn primary" type="submit" style="width:100%;justify-content:center;padding:15px;font-size:1.05rem">Confirm booking &amp; get tracking ID →</button>
+<p class="form-note">By booking you agree to our <a href="faq.html">shipping terms</a>. Prohibited items are listed in the FAQ.</p>
+</form>
+<aside><div class="card" id="shipSummary" style="position:sticky;top:96px"></div>
+<img src="images/6169056.jpg" alt="Courier loading parcels into a SwiftRoute van" style="border-radius:16px;margin-top:20px;height:230px;width:100%;object-fit:cover">
+<div class="card" style="margin-top:20px"><h3>Packing tips from our hub team</h3>
+<ul style="color:var(--muted);padding-left:20px;margin:8px 0 0">
+<li>Use a sturdy box with 5 cm of padding on every side.</li>
+<li>Seal with tape in an H pattern across all seams.</li>
+<li>Write the receiver's mobile number on the parcel too.</li>
+<li>Mark fragile parcels on two opposite sides.</li></ul></div></aside>
+</div></div></section></main><footer class="site"><div class="wrap"><div class="footer-grid">
+<div><a class="logo" href="index.html"><span class="logo-mark">➤</span>Swift<em>Route</em></a>
+<p style="max-width:38ch">Bangladesh's dependable courier and logistics network — parcels, documents, freight and cash on delivery, tracked at every hub.</p>
+<form class="newsletter" data-newsletter><input type="email" placeholder="Email for route news &amp; offers" aria-label="Email"><button class="btn primary" type="submit">Join</button></form></div>
+<div><h4>Ship &amp; track</h4><a href="ship.html">Book a shipment</a><a href="track.html">Track a parcel</a><a href="pricing.html">Rates &amp; calculator</a><a href="dashboard.html">My dashboard</a></div>
+<div><h4>Services</h4><a href="services.html#parcel">Parcel delivery</a><a href="services.html#cod">Cash on delivery</a><a href="services.html#freight">Freight &amp; bulk</a><a href="services.html#international">International</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="signup.html">Create account</a></div>
+</div><div class="copyright"><span>© <span id="year"></span> SwiftRoute Logistics Ltd. Trade licence TRAD/DNCC/018472/2021.</span><span>Dhaka · Chattogram · Khulna · Rajshahi · Sylhet</span></div>
+</div></footer>
+<div id="toasts"></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>
